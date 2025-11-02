@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vip Pro - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  
+  <div id="expiredBanner" class="expired-banner" style="display: none;">
+    <i class="fas fa-exclamation-triangle"></i> Your subscription has Expired! Please buy and redeem a new license key in <strong>Redeem</strong> to continue using our service.
+  </div>
+  
+  <div class="container">
+    <nav class="sidebar">
+      <h2><i class="fas fa-gem"></i> Vip Pro</h2>
+      <ul class="menu">
+        <li class="menu-item active" data-section="overview">
+          <i class="fas fa-tachometer-alt"></i> 
+          <span>Overview</span>
+        </li>
+        <li class="menu-item" data-section="download">
+          <i class="fas fa-cloud-download-alt"></i> 
+          <span>Download</span>
+        </li>
+        <li class="menu-item" data-section="status">
+          <i class="fas fa-chart-line"></i> 
+          <span>Status</span>
+        </li>
+        <li class="menu-item" data-section="redeem">
+          <i class="fas fa-gift"></i> 
+          <span>Redeem</span>
+        </li>
+      </ul>
+      <button id="logoutBtn" class="logout-btn">
+        <i class="fas fa-power-off"></i> 
+        <span>Logout</span>
+      </button>
+    </nav>
+    
+    <main class="main-content">
+      <section id="overview" class="content-section active">
+        <h2><i class="fas fa-home"></i> Dashboard Overview</h2>
+        <div class="info-item">
+          <strong><i class="fas fa-user-circle"></i> Username:</strong> 
+          <span id="username">Loading...</span>
+        </div>
+        <div class="info-item">
+          <strong><i class="fas fa-calendar-check"></i> Expiration:</strong> 
+          <span id="timeLeft">Loading...</span>
+        </div>
+        <div class="info-item">
+          <strong><i class="fas fa-clock"></i> Last Login:</strong> 
+          <span id="lastLogin">Loading...</span>
+        </div>
+        <div class="info-item">
+          <strong><i class="fas fa-key"></i> License Key:</strong> 
+          <span id="licenseKey">Loading...</span>
+        </div>
+        <div class="info-item">
+          <strong><i class="fas fa-microchip"></i> Hardware ID:</strong> 
+          <span id="hwid">Loading...</span>
+        </div>
+        <div style="margin-top: 30px;">
+          <button id="resetHwidBtn" class="download-button" style="width: auto; display: inline-flex; align-items: center; gap: 10px;">
+            <i class="fas fa-sync-alt"></i> Reset HWID
+          </button>
+          <p id="resetHwidStatus" style="margin-top: 15px; color: var(--light-purple); font-size: 0.95rem;"></p>
+        </div>
+      </section>
+      
+      <section id="download" class="content-section">
+        <h2><i class="fas fa-download"></i> Download</h2>
+        <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--light-purple);">
+          Download the latest stable release for the Discord Account Generator
+        </p>
+        
+        <div class="download-circle-container">
+          <a href="https://mega.nz/file/1zlhnKLA#-5cRYZePd9aIKvIP7UaRzFEr49ltmDT211kB_oZYgpA" target="_blank" class="download-circle">
+            <i class="fas fa-download"></i>
+          </a>
+        </div>
+
+        <div class="download-warning-box warning-yellow">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div>
+            Some antivirus may report <strong>false positives</strong>. This usually happens because the file is <strong>compiled and packed</strong>, so scanners cannot easily analyze its original code. If the alert persists, please <strong>add the program as an exception</strong> in your antivirus settings.
+          </div>
+        </div>
+
+        <div class="download-warning-box warning-green">
+          <i class="fas fa-check-circle"></i>
+          <div>
+            We guarantee this software is <strong>safe</strong>. You can verify its integrity with the following SHA256 hash:
+          </div>
+        </div>
+
+        <div class="sha-box">
+          <i class="fas fa-shield-alt"></i> SHA256
+          <div class="sha-hash">CF86E053352B2BBF34802F86691FEACE2D3d0BE1283931CD3937E81A80E9B619</div>
+        </div>
+
+        <p style="margin-top: 40px; text-align: center; color: #888; font-size: 0.9rem;">© Vip Pro - All Rights Reserved</p>
+      </section>
+      
+      <section id="status" class="content-section">
+        <h2><i class="fas fa-signal"></i> System Status</h2>
+        <div class="info-item">
+          <strong><i class="fas fa-server"></i> Server Status:</strong> 
+          <span style="color: #10b981;"><i class="fas fa-check-circle"></i> Online</span>
+        </div>
+        <div class="info-item">
+          <strong><i class="fas fa-shield-alt"></i> Security:</strong> 
+          <span style="color: #10b981;"><i class="fas fa-lock"></i> Protected</span>
+        </div>
+        <div class="info-item">
+          <strong><i class="fas fa-sync-alt"></i> Last Update:</strong> 
+          <span>2025-10-01</span>
+        </div>
+        <div class="info-item">
+          <strong><i class="fas fa-code-branch"></i> Version:</strong> 
+          <span>v1.0.0</span>
+        </div>
+      </section>
+      
+      <section id="redeem" class="content-section">
+        <h2><i class="fas fa-gift"></i> Redeem</h2>
+        <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--light-purple);">
+          Redeem your new license key to upgrade your subscription
+        </p>
+        <div class="redeem-form">
+          <div class="redeem-input-container">
+            <i class="fas fa-key"></i>
+            <input type="text" id="redeemCode" placeholder="License Key" />
+          </div>
+          <button type="button" id="redeemBtn" class="redeem-button">
+            Redeem <i class="fas fa-gift"></i>
+          </button>
+        </div>
+        <p style="margin-top: 40px; text-align: center; color: #888; font-size: 0.9rem;">© Vip Pro - All Rights Reserved</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    const particleCount = 100;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.radius = Math.random() * 2 + 1;
+        this.opacity = Math.random() * 0.5 + 0.2;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(168, 85, 247, ${this.opacity})`;
+        ctx.fill();
+
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = 'rgba(168, 85, 247, 0.8)';
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(168, 85, 247, ${0.15 * (1 - distance / 150)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>
